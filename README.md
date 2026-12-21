@@ -1,6 +1,6 @@
 # What does an option seller actually earn?
 
-An option seller who hedges with the stock has no view on direction. So where does the profit come from? I price a European call three ways, build a delta-hedging simulator, and check the textbook answer: the seller earns the gap between the volatility the option was sold at and the volatility the stock turns out to have. Then I run the same hedge on SPY from 1993 to 2026. Selling one-month calls at the VIX and hedging daily made money in 81% of 406 months, with an annual Sharpe ratio of 2.0. That number is too good, and I traced it to the price: the VIX is higher than what an at-the-money option sells for. Sold 3 volatility points cheaper, the average profit is indistinguishable from zero, and the real gap was 3.9 points on the day I could check.
+An option seller who hedges with the stock has no view on direction. So where does the profit come from? I price a European call three ways, build a delta-hedging simulator, and check the textbook answer: the seller earns the gap between the volatility the option was sold at and the volatility the stock turns out to have. Then I run the same hedge on SPY from 1993 to 2026. Selling one-month calls at the VIX and hedging daily made money in 81% of 406 months, with an annual Sharpe ratio of 2.0. That number is too good, and the weak point is the price: the VIX is higher than the volatility an at-the-money option sells for. Sold 3 volatility points cheaper, the average profit is indistinguishable from zero, and the real gap was 3.9 points on the day I could check.
 
 ## The idea in one equation
 
@@ -43,9 +43,9 @@ With the price right ($\sigma_i = \sigma_r = 20\%$), I hedge the call over 20,00
 
 ![Hedging four times as often halves the risk](figures/hedge-frequency.png)
 
-Unhedged, the seller's P&L has a standard deviation of $6.98 on a $4.49 premium. Hedging daily brings that to $0.43. In each step the profit depends on $1 - z^2$, where $z$ is a standard normal, so every step adds an independent error of size proportional to $1/n$. Adding $n$ of them gives a total proportional to $1/\sqrt n$: halving the risk takes four times as many trades. The line in the figure is the Derman-Kamal approximation for an at-the-money option, $\sqrt{\pi/4}\;\text{vega}\;\sigma/\sqrt n$.
+Unhedged, the seller's P&L has a standard deviation of \$6.98 on a \$4.49 premium. Hedging daily brings that to \$0.43. In each step the profit depends on $1 - z^2$, where $z$ is a standard normal, so every step adds an independent error of size proportional to $1/n$. Adding $n$ of them gives a total proportional to $1/\sqrt n$: halving the risk takes four times as many trades. The line in the figure is the Derman-Kamal approximation for an at-the-money option, $\sqrt{\pi/4}\;\text{vega}\;\sigma/\sqrt n$.
 
-More hedging is not free. At 5 basis points per dollar traded, 63 hedges cost $0.18 per option and 504 hedges cost $0.41, which is 9% of the premium.
+More hedging is not free. At 5 basis points per dollar traded, 63 hedges cost \$0.18 per option and 504 hedges cost \$0.41, which is 9% of the premium.
 
 ## Selling volatility too high or too low
 
@@ -53,7 +53,7 @@ Now I sell at 20% every time and let the stock's true volatility range from 10% 
 
 ![The seller earns the gap between implied and realized volatility](figures/volatility-gap.png)
 
-The average P&L sits on the line $\text{vega}\times(\sigma_i-\sigma_r)$: about $0.20 per volatility point. The spread around the average is wider when the stock is more volatile, because a bigger move while $\Gamma$ is high costs more than the same move while it is low.
+The average P&L sits on the line $\text{vega}\times(\sigma_i-\sigma_r)$: about \$0.20 per volatility point. The spread around the average is wider when the stock is more volatile, because a bigger move while $\Gamma$ is high costs more than the same move while it is low.
 
 ## SPY, 1993 to 2026
 
@@ -73,9 +73,9 @@ Every 21 trading days I sell a one-month at-the-money SPY call, priced with the 
 
 The equation holds up: the correlation between P&L and vega times the volatility gap is 0.84. It is not 1, because the timing of the moves matters too. In October 2008 the gap was the widest in the sample (40% implied, 91% realized) but the loss was only 1.18%: the market fell so quickly that the call was soon far out of the money, where $\Gamma$ is small.
 
-**Why I don't believe the Sharpe ratio.** A Sharpe ratio of 2.0 from a rule this simple should be a mistake, and it is. The VIX is built from options at all strikes, and the crash-protection puts it includes are expensive. A plain at-the-money option sells for less. On 13 November 2026, one-month at-the-money SPY options were quoted at 15.4% while the VIX closed at 19.3%.
+**Why I don't believe the Sharpe ratio.** A Sharpe ratio of 2.0 from a rule this simple is a reason to look for an error in the setup, and the price is the first place to look. The VIX is built from options at all strikes, and the crash-protection puts it includes are expensive. A plain at-the-money option sells for less. On 13 November 2026, one-month at-the-money SPY options were quoted at 15.4% while the VIX closed at 19.3%.
 
-![At a realistic price the profit is gone](figures/price-sensitivity.png)
+![Sold 3 to 4 points cheaper, the profit is gone](figures/price-sensitivity.png)
 
 | Sold at | Average P&L | t-statistic | Months with a profit |
 |---|---|---|---|
@@ -85,7 +85,7 @@ The equation holds up: the correlation between P&L and vega times the volatility
 | VIX - 3 | +0.05% | 1.4 | 61% |
 | VIX - 4 | -0.07% | -2.1 | 51% |
 
-Each volatility point is worth about 0.11% a month, so an input that is off by 3 or 4 points accounts for the whole result.
+Each volatility point is worth about 0.11% a month, so an input that is off by 3 or 4 points would account for the whole result.
 
 ## What this does not show
 

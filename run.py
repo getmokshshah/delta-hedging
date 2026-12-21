@@ -179,10 +179,10 @@ def fig_price(rows, gap):
     ax.axhline(0, color=AXIS, lw=0.8)
     ax.errorbar(x, y, yerr=[2 * r["mean_pnl"] / r["t_stat"] for r in rows], fmt="o-", color=BLUE, ms=7, elinewidth=1.4,
                 label="Mean monthly P&L, ± 2 standard errors")
-    ax.axvline(gap, color=ORANGE, label="Gap between the VIX and SPY's at-the-money volatility, 13 Nov 2026")
+    ax.axvline(gap, color=ORANGE, label="VIX minus the quoted volatility on 13 Nov 2026")
     ax.set_xticks(x); ax.set_ylim(top=0.62); ax.set_xlabel("Price at which the call is sold, volatility points below the VIX")
-    ax.set_ylabel("P&L, % of stock price"); ax.legend(loc="upper right")
-    title(ax, "At a realistic price the profit is gone", "The same 406 trades, with the option sold for less than the VIX implies")
+    ax.set_ylabel("P&L, % of stock price"); ax.legend(loc="upper center")
+    title(ax, "Sold 3 to 4 points cheaper, the profit is gone", "The same 406 trades, with the option sold for less than the VIX implies")
     save(fig, "price-sensitivity")
 
 
