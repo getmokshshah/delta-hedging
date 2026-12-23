@@ -43,7 +43,8 @@ def test_hedge_is_worth_nothing_when_volatility_is_priced_correctly():
     assert abs(pnl.mean()) < 4 * pnl.std() / np.sqrt(len(pnl)) + 0.01
 
 
-def test_stock_drift_does_not_matter_to_a_hedged_seller():
+def test_stock_drift_does_not_matter_when_volatility_is_priced_correctly():
+    # sold at the true volatility there is no gap to collect, so where the stock drifts makes no difference
     pnl = [hedged_short_call(simulate_paths(100, mu, 0.2, 0.25, 252, 4_000, np.random.default_rng(3)),
                              100, 0.25, 0.03, 0.2).mean() for mu in (-0.2, 0.2)]
     assert abs(pnl[0] - pnl[1]) < 0.03

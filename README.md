@@ -16,7 +16,7 @@ On average $(dS/S)^2 = \sigma_r^2\,dt$, where $\sigma_r$ is the volatility the s
 
 1. If the option is priced at the right volatility, hedging earns nothing on average. What is left is noise from hedging at discrete times.
 2. If it is priced too high, the profit is close to $\text{vega} \times (\sigma_i - \sigma_r)$.
-3. The stock's average return does not appear anywhere.
+3. The stock's average return does not appear in this equation. It matters only indirectly, by moving the stock to where $\Gamma$ is larger or smaller.
 
 ## Pricing: three methods, one number
 
